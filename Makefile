@@ -1,0 +1,53 @@
+##
+## EPITECH PROJECT, 2024
+## makefile
+## File description:
+## day10
+##
+
+SRC = src/main.c \
+
+# ========================
+#        COLORS
+# ========================
+RESET   = \033[0m
+BOLD    = \033[1m
+RED     = \033[31m
+GREEN   = \033[32m
+YELLOW  = \033[33m
+BLUE    = \033[34m
+CYAN    = \033[36m
+
+# ========================
+#       COMPILATION
+# ========================
+CC = gcc
+AR = ar rc
+CFLAGS  = -Wall -Wextra -lcrypt -lm
+SRC_DIR = src
+OBJ     = $(SRC:.c=.o)
+NAME    = corewar
+
+# ========================
+#        RULES
+# ========================
+all: $(NAME)
+
+$(NAME): $(OBJ)
+	@echo "$(YELLOW)🔨 Creating archive $(NAME)...$(RESET)"
+	@$(CC) -o $(NAME) $(OBJ)
+	@echo "$(GREEN)✅ Build successful!$(RESET)"
+
+%.o: %.c
+	@echo "$(CYAN)📝 Compiling: $<$(RESET)"
+	@$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	@echo "$(RED)🗑️  Removing object files...$(RESET)"
+	@rm -f $(OBJ)
+
+fclean: clean
+	@echo "$(RED)🚮 Removing executable...$(RESET)"
+	@rm -f $(NAME)
+
+re: fclean all
