@@ -6,6 +6,8 @@
 ##
 
 SRC = src/main.c \
+	  src/take_champ_code.c \
+	  src/init_vm.c \
 
 # ========================
 #        COLORS
@@ -23,7 +25,7 @@ CYAN    = \033[36m
 # ========================
 CC = gcc
 AR = ar rc
-CFLAGS  = -Wall -Wextra -lcrypt -lm
+CFLAGS  = -Wall -Wextra -lcrypt -lm -I./include
 SRC_DIR = src
 OBJ     = $(SRC:.c=.o)
 NAME    = corewar

@@ -5,7 +5,51 @@
 ** main.c
 */
 
-int main(void)
+#include "my.h"
+
+static void free_all(vm_t *vm, champion_t **champions, int count)
 {
+    int i = 0;
+
+    while (i < count) {
+        free_champion(champions[i]);
+        i++;
+    }
+    free(champions);
+    free_vm(vm);
+}
+
+static champion_t **load_all_champions(char **av, int count, vm_t *vm)
+{
+    champion_t **champions = malloc(sizeof(champion_t *) * count);
+    int i = 0;
+
+    if (!champions)
+        return NULL;
+    while (i < count) {
+        champions[i] = load_champion(av[i + 1]);
+        if (!champions[i]) {
+            free_all(vm, champions, i);
+            return NULL;
+        }
+        i++;
+    }
+    return champions;
+}
+
+int main(int ac, char **av)
+{
+    vm_t *vm = NULL;
+    champion_t **champions = NULL;
+
+    if (ac < 2)
+        return 84;
+    vm = init_vm();
+    if (!vm)
+        return 84;
+    champions = load_all_champions(av, ac - 1, vm);
+    if (!champions)
+        return 84;
+    free_all(vm, champions, ac - 1);
     return 0;
 }
