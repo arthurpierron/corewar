@@ -28,5 +28,6 @@ champion_t *load_champion(const char *filepath);
 void free_champion(champion_t *champ);
 vm_t *init_vm(void);
 void free_vm(vm_t *vm);
+void load_champions_in_memory(vm_t *vm, champion_t **champions, int count);
 
 #endif /* MY_H */

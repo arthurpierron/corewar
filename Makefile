@@ -8,6 +8,7 @@
 SRC = src/main.c \
 	  src/take_champ_code.c \
 	  src/init_vm.c \
+	  src/load_champ_in_memo.c \
 
 # ========================
 #        COLORS

@@ -50,6 +50,7 @@ int main(int ac, char **av)
     champions = load_all_champions(av, ac - 1, vm);
     if (!champions)
         return 84;
+    load_champions_in_memory(vm, champions, ac - 1);
     free_all(vm, champions, ac - 1);
     return 0;
 }
