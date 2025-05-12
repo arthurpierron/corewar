@@ -38,6 +38,13 @@ typedef struct champion_s {
     unsigned char *code;
 } champion_t;
 
+typedef struct fetch_ctx_s {
+    vm_t *vm;
+    instruction_args_t *args;
+    int pc;
+    int opcode;
+} fetch_ctx_t;
+
 typedef void (*instruction_handler_t)(vm_t *vm, process_t *proc);
 
 typedef struct {
@@ -51,6 +58,7 @@ void free_champion(champion_t *champ);
 vm_t *init_vm(void);
 void free_vm(vm_t *vm);
 void load_champions_in_memory(vm_t *vm, champion_t **champions, int count);
+void init_instruction_args(instruction_args_t *args);
 void execute_all_processes(vm_t *vm);
 void check_lives_and_kill_dead(vm_t *vm, int *cycle_to_die);
 void op_unimplemented(vm_t *vm, process_t *proc);

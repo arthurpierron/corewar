@@ -53,6 +53,12 @@ typedef struct header_s {
     char comment[COMMENT_LENGTH + 1];
 } header_t;
 
+typedef struct instruction_args_s {
+    int types[MAX_ARGS_NUMBER];
+    int values[MAX_ARGS_NUMBER];
+    int size;
+} instruction_args_t;
+
     #define CYCLE_TO_DIE 1536 /* number of cycle before beig declared dead */
     #define CYCLE_DELTA 5
     #define NBR_LIVE 40
