@@ -35,10 +35,18 @@ typedef struct s_champion {
     unsigned char *code;
 } champion_t;
 
+typedef struct fetch_ctx_s {
+    vm_t *vm;
+    instruction_args_t *args;
+    int pc;
+    int opcode;
+} fetch_ctx_t;
+
 champion_t *load_champion(const char *filepath);
 void free_champion(champion_t *champ);
 vm_t *init_vm(void);
 void free_vm(vm_t *vm);
 void load_champions_in_memory(vm_t *vm, champion_t **champions, int count);
+void init_instruction_args(instruction_args_t *args);
 
 #endif /* MY_H */
