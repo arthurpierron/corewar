@@ -9,6 +9,9 @@ SRC = src/main.c \
 	  src/corewar/take_champ_code.c \
 	  src/corewar/init_vm.c \
 	  src/corewar/load_champ_in_memo.c \
+	  src/corewar/execute_process.c 	\
+	  src/corewar/live_and_dead.c 		\
+	  src/op.c		\
 
 # ========================
 #        COLORS

@@ -22,15 +22,18 @@ typedef struct process_s {
     int carry;
     int cycles_left;
     int player_id;
+    int has_lived;
     struct process_s *next;
 } process_t;
 
-typedef struct s_vm {
+typedef struct vm_s {
     unsigned char memory[MEM_SIZE];
     process_t *processes;
+    int live_calls;
+    int last_alive_player;
 } vm_t;
 
-typedef struct s_champion {
+typedef struct champion_s {
     header_t header;
     unsigned char *code;
 } champion_t;
@@ -42,11 +45,22 @@ typedef struct fetch_ctx_s {
     int opcode;
 } fetch_ctx_t;
 
+typedef void (*instruction_handler_t)(vm_t *vm, process_t *proc);
+
+typedef struct {
+    instruction_handler_t handler;
+} instruction_t;
+
+const instruction_t *get_instruction_table(void);
+
 champion_t *load_champion(const char *filepath);
 void free_champion(champion_t *champ);
 vm_t *init_vm(void);
 void free_vm(vm_t *vm);
 void load_champions_in_memory(vm_t *vm, champion_t **champions, int count);
 void init_instruction_args(instruction_args_t *args);
+void execute_all_processes(vm_t *vm);
+void check_lives_and_kill_dead(vm_t *vm, int *cycle_to_die);
+void op_unimplemented(vm_t *vm, process_t *proc);
 
 #endif /* MY_H */
