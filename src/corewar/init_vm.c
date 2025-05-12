@@ -15,6 +15,7 @@ vm_t *init_vm(void)
         return NULL;
     for (int i = 0; i < MEM_SIZE; i++)
         vm->memory[i] = 0;
+    vm->processes = NULL;
     return vm;
 }
 

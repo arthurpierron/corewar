@@ -15,8 +15,19 @@
     #include <unistd.h>
     #include "op.h"
 
+
+typedef struct process_s {
+    int pc;
+    int registers[REG_NUMBER];
+    int carry;
+    int cycles_left;
+    int player_id;
+    struct process_s *next;
+} process_t;
+
 typedef struct s_vm {
     unsigned char memory[MEM_SIZE];
+    process_t *processes;
 } vm_t;
 
 typedef struct s_champion {

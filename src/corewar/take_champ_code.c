@@ -43,7 +43,7 @@ static int read_champion_code(champion_t *champ, int fd)
         return -1;
     if (read(fd, champ->code, champ->header.prog_size) !=
     champ->header.prog_size) {
-        perror("read code failed");
+        write(2, "read code failed", 16);
         free(champ->code);
         return -1;
     }

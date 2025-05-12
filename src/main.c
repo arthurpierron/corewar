@@ -7,6 +7,20 @@
 
 #include "my.h"
 
+static void free_processes(process_t *head)
+{
+    process_t *tmp = NULL;
+
+    while (head) {
+        if (head->next != NULL)
+            tmp = head->next;
+        else
+            tmp = NULL;
+        free(head);
+        head = tmp;
+    }
+}
+
 static void free_all(vm_t *vm, champion_t **champions, int count)
 {
     int i = 0;
@@ -16,7 +30,10 @@ static void free_all(vm_t *vm, champion_t **champions, int count)
         i++;
     }
     free(champions);
-    free_vm(vm);
+    if (vm) {
+        free_processes(vm->processes);
+        free(vm);
+    }
 }
 
 static champion_t **load_all_champions(char **av, int count, vm_t *vm)

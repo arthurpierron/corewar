@@ -26,7 +26,7 @@ CYAN    = \033[36m
 # ========================
 CC = gcc
 AR = ar rc
-CFLAGS  = -Wall -Wextra -lcrypt -lm -I./include
+CFLAGS  = -Wall -Wextra -lcrypt -lm -g -I./include
 SRC_DIR = src
 OBJ     = $(SRC:.c=.o)
 NAME    = corewar
