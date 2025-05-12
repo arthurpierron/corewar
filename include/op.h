@@ -40,7 +40,7 @@ typedef struct op_s {
     #define DIR_SIZE 4
     #define REG_SIZE DIR_SIZE
 
-extern op_t op_tab[];
+extern const op_t op_tab[];
 
     #define PROG_NAME_LENGTH 128
     #define COMMENT_LENGTH 2048

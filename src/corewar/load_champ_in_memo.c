@@ -18,6 +18,7 @@ process_t *create_process(int pc, int player_id)
     p->carry = 0;
     p->cycles_left = 0;
     p->player_id = player_id;
+    p->has_lived = 0;
     p->next = NULL;
     while (i < REG_NUMBER) {
         p->registers[i] = 0;

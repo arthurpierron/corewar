@@ -54,6 +54,23 @@ static champion_t **load_all_champions(char **av, int count, vm_t *vm)
     return champions;
 }
 
+void run_vm(vm_t *vm)
+{
+    int cycle = 0;
+    int cycle_to_die = CYCLE_TO_DIE;
+    int cycle_since_check = 0;
+
+    while (vm->processes) {
+        execute_all_processes(vm);
+        cycle++;
+        cycle_since_check++;
+        if (cycle_since_check >= cycle_to_die) {
+            check_lives_and_kill_dead(vm, &cycle_to_die);
+            cycle_since_check = 0;
+        }
+    }
+}
+
 int main(int ac, char **av)
 {
     vm_t *vm = NULL;
@@ -68,6 +85,7 @@ int main(int ac, char **av)
     if (!champions)
         return 84;
     load_champions_in_memory(vm, champions, ac - 1);
+    run_vm(vm);
     free_all(vm, champions, ac - 1);
     return 0;
 }

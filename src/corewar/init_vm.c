@@ -16,6 +16,8 @@ vm_t *init_vm(void)
     for (int i = 0; i < MEM_SIZE; i++)
         vm->memory[i] = 0;
     vm->processes = NULL;
+    vm->last_alive_player = 0;
+    vm->live_calls = 0;
     return vm;
 }
 
