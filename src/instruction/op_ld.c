@@ -23,7 +23,10 @@ void update_proc(process_t *proc, int value, int reg, instruction_args_t *args)
 {
     reg = args->values[1];
     proc->registers[reg % 16] = value;
-    proc->carry = (value == 0);
+    if (value == 0)
+        proc->carry = 1;
+    else
+        proc->carry = 0;
     proc->pc = wrap_address(proc->pc + args->size + 1);
     if (args)
         free(args);

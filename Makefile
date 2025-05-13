@@ -23,9 +23,10 @@ SRC = src/main.c 							\
 	  src/lib/my_put_nbr.c 					\
 	  src/lib/my_putchar.c 					\
 	  src/lib/my_put_str.c 					\
-	  src/instruction/op_and.c 					\
+	  src/instruction/op_and.c 				\
 	  src/instruction/op_sub.c				\
 	  src/instruction/op_zjmp.c				\
+	  src/instruction/op_ldi.c				\
 
 # ========================
 #        COLORS
