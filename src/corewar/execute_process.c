@@ -21,10 +21,12 @@ const instruction_t INSTRUCTIONS[] = {
 void op_unimplemented(vm_t *vm, process_t *proc,
     int opcode)
 {
+    instruction_args_t *args = fetch_args(vm, proc, opcode);
+
     (void)vm;
     (void)proc;
     (void)opcode;
-    proc->pc = (proc->pc + 1) % MEM_SIZE; 
+    proc->pc = wrap_address(proc->pc + args->size + 1);
 }
 
 static void execute_instruction(vm_t *vm, process_t *proc,
@@ -52,25 +54,22 @@ static void process_instruction(vm_t *vm, process_t *proc,
         execute_instruction(vm, proc, opcode);
 }
 
-void print_instruction_name(unsigned char opcode)
+int wrap_address(int addr)
 {
-    // Ne pas imprimer si l'opcode est 0
-    if (opcode == 0) {
-        return;
-    }
-
-    if (opcode < 1 || opcode > 16) {
-        printf("Opcode invalide : %d\n", opcode);
-        return;
-    }
-
-    printf("Instruction : %s\n", op_tab[opcode - 1].mnemonique);
+    addr %= MEM_SIZE;
+    if (addr < 0)
+        addr += MEM_SIZE;
+    return addr;
 }
 
-
-int wrap_address(int addr) {
-    addr %= MEM_SIZE;
-    return (addr < 0) ? addr + MEM_SIZE : addr;
+void print_instruction_name(unsigned char opcode)
+{
+    if (opcode >= 1 && opcode <= 16) {
+        write(1, "Instruction : ", 14);
+        write(1, op_tab[opcode - 1].mnemonique,
+            my_strlen(op_tab[opcode - 1].mnemonique));
+        write(1, "\n", 1);
+    }
 }
 
 void execute_all_processes(vm_t *vm)
@@ -79,14 +78,6 @@ void execute_all_processes(vm_t *vm)
     unsigned char opcode = 0;
 
     while (proc) {
-        if (!vm) {
-            fprintf(stderr, "Erreur : vm est NULL\n");
-            return;
-        }
-        if (proc->pc < 0 || proc->pc >= MEM_SIZE) {
-            fprintf(stderr, "Erreur : proc->pc (%d) est hors limites\n", proc->pc);
-            return;
-        }
         opcode = vm->memory[proc->pc];
         if (proc->cycles_left == 0) {
             print_instruction_name(opcode);

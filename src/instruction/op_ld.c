@@ -21,10 +21,10 @@ int check_args(instruction_args_t *args)
 
 void update_proc(process_t *proc, int value, int reg, instruction_args_t *args)
 {
-    reg = args->values[1] - 1;
-    proc->registers[reg] = value;
+    reg = args->values[1];
+    proc->registers[reg % 16] = value;
     proc->carry = (value == 0);
-    proc->pc = wrap_address(proc->pc + args->size);
+    proc->pc = wrap_address(proc->pc + args->size + 1);
     if (args)
         free(args);
 }
@@ -35,7 +35,7 @@ void op_ld(vm_t *vm, process_t *proc, int opcode)
     int value = 0;
     int addr = 0;
     int reg = 0;
-    
+
     if (check_args(args)) {
         if (args)
             free(args);

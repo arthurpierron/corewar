@@ -66,5 +66,8 @@ instruction_args_t *fetch_args(vm_t *vm, process_t *proc, int opcode);
 void op_ld(vm_t *vm, process_t *proc, int opcode);
 int read_bytes(vm_t *vm, int pos, int size);
 int wrap_address(int addr);
+int my_strlen(const char *str);
+void set_arg_type_and_value(fetch_ctx_t *ctx, int i, int type);
+int get_arg_size(int type, int opcode);
 
 #endif /* MY_H */

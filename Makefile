@@ -14,6 +14,8 @@ SRC = src/main.c 							\
 	  src/corewar/recup_args.c				\
 	  src/op.c								\
 	  src/instruction/op_ld.c				\
+	  src/lib/my_strlen.c					\
+	  src/corewar/get_args.c 				\
 
 # ========================
 #        COLORS
