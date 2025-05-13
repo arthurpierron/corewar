@@ -77,5 +77,6 @@ int my_put_nbr(int nb);
 void my_putchar(char c);
 int mini_printf(const char *format, ...);
 int my_putstr(char const *str);
+void op_and(vm_t *vm, process_t *proc, int opcode);
 
 #endif /* MY_H */
