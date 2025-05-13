@@ -18,6 +18,10 @@ SRC = src/main.c 							\
 	  src/corewar/get_args.c 				\
 	  src/instruction/op_st.c				\
 	  src/instruction/op_live.c 			\
+	  src/lib/mini_printf.c 				\
+	  src/lib/my_put_nbr.c 					\
+	  src/lib/my_putchar.c 					\
+	  src/lib/my_put_str.c 					\
 
 # ========================
 #        COLORS
