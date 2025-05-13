@@ -26,6 +26,7 @@ SRC = src/main.c 							\
 	  src/instruction/op_and.c 				\
 	  src/instruction/op_sub.c				\
 	  src/instruction/op_zjmp.c				\
+	  src/instruction/op_ldi.c				\
 	  src/instruction/op_or.c 				\
 	  src/instruction/op_xor.c 				\
 

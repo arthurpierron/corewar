@@ -22,7 +22,10 @@ void op_zjmp(vm_t *vm, process_t *proc, int opcode)
     }
     if (proc->carry == 1) {
         jump = args->values[0] % IDX_MOD;
-        proc->pc = wrap_address(proc->pc + jump);
+        if (jump != 0)
+            proc->pc = wrap_address(proc->pc + jump);
+        else
+            proc->pc = wrap_address(proc->pc + 1 + args->size);
     } else
         proc->pc = wrap_address(proc->pc + 1 + args->size);
     if (args)
