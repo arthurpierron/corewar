@@ -24,6 +24,7 @@ void op_unimplemented(vm_t *vm, process_t *proc,
     (void)vm;
     (void)proc;
     (void)opcode;
+    proc->pc = (proc->pc + 1) % MEM_SIZE; 
 }
 
 static void execute_instruction(vm_t *vm, process_t *proc,
@@ -51,16 +52,46 @@ static void process_instruction(vm_t *vm, process_t *proc,
         execute_instruction(vm, proc, opcode);
 }
 
+void print_instruction_name(unsigned char opcode)
+{
+    // Ne pas imprimer si l'opcode est 0
+    if (opcode == 0) {
+        return;
+    }
+
+    if (opcode < 1 || opcode > 16) {
+        printf("Opcode invalide : %d\n", opcode);
+        return;
+    }
+
+    printf("Instruction : %s\n", op_tab[opcode - 1].mnemonique);
+}
+
+
+int wrap_address(int addr) {
+    addr %= MEM_SIZE;
+    return (addr < 0) ? addr + MEM_SIZE : addr;
+}
+
 void execute_all_processes(vm_t *vm)
 {
     process_t *proc = vm->processes;
     unsigned char opcode = 0;
 
     while (proc) {
+        if (!vm) {
+            fprintf(stderr, "Erreur : vm est NULL\n");
+            return;
+        }
+        if (proc->pc < 0 || proc->pc >= MEM_SIZE) {
+            fprintf(stderr, "Erreur : proc->pc (%d) est hors limites\n", proc->pc);
+            return;
+        }
         opcode = vm->memory[proc->pc];
-        if (proc->cycles_left == 0)
+        if (proc->cycles_left == 0) {
+            print_instruction_name(opcode);
             update_process_cycles(proc, opcode);
-        else
+        } else
             process_instruction(vm, proc, opcode);
         proc = proc->next;
     }

@@ -81,6 +81,7 @@ int main(int ac, char **av)
     vm = init_vm();
     if (!vm)
         return 84;
+    
     champions = load_all_champions(av, ac - 1, vm);
     if (!champions)
         return 84;
