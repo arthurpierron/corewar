@@ -45,7 +45,7 @@ typedef struct fetch_ctx_s {
     int opcode;
 } fetch_ctx_t;
 
-typedef void (*instruction_handler_t)(vm_t *vm, process_t *proc);
+typedef void (*instruction_handler_t)(vm_t *vm, process_t *proc, int opcode);
 
 typedef struct {
     instruction_handler_t handler;

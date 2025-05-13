@@ -43,20 +43,18 @@ static void execute_instruction(vm_t *vm, process_t *proc,
 static void update_process_cycles(process_t *proc,
     unsigned char opcode)
 {
-    if (opcode >= 1 && opcode <= 16) {
+    if (opcode >= 1 && opcode <= 16)
         proc->cycles_left = op_tab[opcode - 1].nbr_cycles;
-    } else {
+    else
         proc->pc = (proc->pc + 1) % MEM_SIZE;
-    }
 }
 
 static void process_instruction(vm_t *vm, process_t *proc,
     unsigned char opcode)
 {
     proc->cycles_left--;
-    if (proc->cycles_left == 0 && opcode >= 1 && opcode <= 16) {
+    if (proc->cycles_left == 0 && opcode >= 1 && opcode <= 16)
         execute_instruction(vm, proc, opcode);
-    }
 }
 
 void execute_all_processes(vm_t *vm)
@@ -66,11 +64,10 @@ void execute_all_processes(vm_t *vm)
 
     while (proc) {
         opcode = vm->memory[proc->pc];
-        if (proc->cycles_left == 0) {
+        if (proc->cycles_left == 0)
             update_process_cycles(proc, opcode);
-        } else {
+        else
             process_instruction(vm, proc, opcode);
-        }
         proc = proc->next;
     }
 }
