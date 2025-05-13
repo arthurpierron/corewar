@@ -14,7 +14,7 @@ static void execute_or(vm_t *vm, process_t *proc, instruction_args_t *args)
     int val2 = get_real_value(vm, proc, args->values[1], args->types[1]);
     int result = val1 | val2;
 
-    proc->registers[reg_index - 1] = result;
+    proc->registers[reg_index] = result;
     if (result == 0)
         proc->carry = 1;
     else
