@@ -18,6 +18,7 @@ SRC = src/main.c 							\
 	  src/corewar/get_args.c 				\
 	  src/instruction/op_st.c				\
 	  src/instruction/op_live.c 			\
+	  src/instruction/op_add.c				\
 
 # ========================
 #        COLORS
