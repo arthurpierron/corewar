@@ -25,7 +25,7 @@ int get_real_value(vm_t *vm, process_t *proc, int value, int type)
     return 0;
 }
 
-static int is_valid_reg_type_and_index(instruction_args_t *args)
+int is_valid_reg_type_and_index(instruction_args_t *args)
 {
     int reg = args->values[2];
 
@@ -43,7 +43,7 @@ static void execute_and(vm_t *vm, process_t *proc, instruction_args_t *args)
     int val2 = get_real_value(vm, proc, args->values[1], args->types[1]);
     int result = val1 & val2;
 
-    proc->registers[reg_index - 1] = result;
+    proc->registers[reg_index] = result;
     if (result == 0)
         proc->carry = 1;
     else
