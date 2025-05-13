@@ -61,7 +61,7 @@ void load_champions_in_memory(vm_t *vm, champion_t **champions, int count);
 void init_instruction_args(instruction_args_t *args);
 void execute_all_processes(vm_t *vm);
 void check_lives_and_kill_dead(vm_t *vm, int *cycle_to_die);
-void op_unimplemented(vm_t *vm, process_t *proc);
+void op_unimplemented(vm_t *vm, process_t *proc, int opcode);
 instruction_args_t *fetch_args(vm_t *vm, process_t *proc, int opcode);
 
 #endif /* MY_H */

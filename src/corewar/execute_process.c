@@ -18,26 +18,20 @@ const instruction_t INSTRUCTIONS[] = {
     {op_unimplemented}, {op_unimplemented}
 };
 
-void op_unimplemented(vm_t *vm, process_t *proc)
+void op_unimplemented(vm_t *vm, process_t *proc,
+    int opcode)
 {
     (void)vm;
     (void)proc;
-}
-
-const instruction_t *get_instruction_table(void)
-{
-    return INSTRUCTIONS;
+    (void)opcode;
 }
 
 static void execute_instruction(vm_t *vm, process_t *proc,
-    unsigned char opcode)
+    int opcode)
 {
-    const instruction_t *table = NULL;
-
     if (opcode < 1 || opcode > 16)
         return;
-    table = get_instruction_table();
-    table[opcode - 1].handler(vm, proc, opcode);
+    INSTRUCTIONS[opcode - 1].handler(vm, proc, opcode);
 }
 
 static void update_process_cycles(process_t *proc,
@@ -50,7 +44,7 @@ static void update_process_cycles(process_t *proc,
 }
 
 static void process_instruction(vm_t *vm, process_t *proc,
-    unsigned char opcode)
+    int opcode)
 {
     proc->cycles_left--;
     if (proc->cycles_left == 0 && opcode >= 1 && opcode <= 16)
