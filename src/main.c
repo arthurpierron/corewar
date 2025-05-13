@@ -49,9 +49,23 @@ static champion_t **load_all_champions(char **av, int count, vm_t *vm)
             free_all(vm, champions, i);
             return NULL;
         }
+        champions[i]->player_id = i + 1;
         i++;
     }
     return champions;
+}
+
+void print_winner(vm_t *vm, champion_t **champions, int champion_count)
+{
+    for (int i = 0; i < champion_count; i++) {
+        if (champions[i]->player_id == vm->last_alive_player) {
+            mini_printf("The player %d(%s)has won.\n",
+                champions[i]->player_id,
+                champions[i]->header.prog_name);
+            return;
+        }
+    }
+    mini_printf("No winner could be determined.\n");
 }
 
 void run_vm(vm_t *vm)
@@ -86,6 +100,7 @@ int main(int ac, char **av)
         return 84;
     load_champions_in_memory(vm, champions, ac - 1);
     run_vm(vm);
+    print_winner(vm, champions, ac - 1);
     free_all(vm, champions, ac - 1);
     return 0;
 }

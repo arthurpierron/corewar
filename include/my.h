@@ -36,6 +36,7 @@ typedef struct vm_s {
 typedef struct champion_s {
     header_t header;
     unsigned char *code;
+    int player_id;
 } champion_t;
 
 typedef struct fetch_ctx_s {
@@ -72,5 +73,9 @@ int get_arg_size(int type, int opcode);
 void op_st(vm_t *vm, process_t *proc, int opcode);
 void op_live(vm_t *vm, process_t *proc, int opcode);
 void op_add(vm_t *vm, process_t *proc, int opcode);
+int my_put_nbr(int nb);
+void my_putchar(char c);
+int mini_printf(const char *format, ...);
+int my_putstr(char const *str);
 
 #endif /* MY_H */
