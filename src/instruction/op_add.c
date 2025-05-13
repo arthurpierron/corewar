@@ -19,7 +19,7 @@ static int check_args(instruction_args_t *args)
     return 0;
 }
 
-void update_proc(process_t *proc, int reg_dest, int sum,
+void update_proce(process_t *proc, int reg_dest, int sum,
     instruction_args_t *args)
 {
     proc->registers[reg_dest] = sum;
@@ -48,7 +48,7 @@ void op_add(vm_t *vm, process_t *proc, int opcode)
     reg2 = args->values[1];
     reg_dest = args->values[2];
     sum = proc->registers[reg1] + proc->registers[reg2];
-    update_proc(proc, reg_dest, sum, args);
+    update_proce(proc, reg_dest, sum, args);
     if (args)
         free(args);
 }
