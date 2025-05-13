@@ -63,5 +63,7 @@ void execute_all_processes(vm_t *vm);
 void check_lives_and_kill_dead(vm_t *vm, int *cycle_to_die);
 void op_unimplemented(vm_t *vm, process_t *proc, int opcode);
 instruction_args_t *fetch_args(vm_t *vm, process_t *proc, int opcode);
+void op_ld(vm_t *vm, process_t *proc, int opcode);
+int read_bytes(vm_t *vm, int pos, int size);
 
 #endif /* MY_H */
