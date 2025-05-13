@@ -17,6 +17,7 @@ SRC = src/main.c 							\
 	  src/lib/my_strlen.c					\
 	  src/corewar/get_args.c 				\
 	  src/instruction/op_st.c				\
+	  src/instruction/op_live.c 			\
 
 # ========================
 #        COLORS
