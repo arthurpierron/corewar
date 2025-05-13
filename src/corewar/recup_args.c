@@ -13,73 +13,6 @@
 #include <unistd.h>
 #include <fcntl.h>
 
-void init_instruction_args(instruction_args_t *args)
-{
-    int i = 0;
-
-    while (i < MAX_ARGS_NUMBER) {
-        args->types[i] = 0;
-        args->values[i] = 0;
-        i++;
-    }
-    args->size = 0;
-}
-
-int read_bytes(vm_t *vm, int pos, int size)
-{
-    int value = 0;
-
-    for (int i = 0; i < size; i++) {
-        value <<= 8;
-        value |= vm->memory[(pos + i) % MEM_SIZE];
-    }
-    return value;
-}
-
-int has_short_direct(int opcode)
-{
-    return (opcode == 9 || opcode == 10 || opcode == 11 ||
-        opcode == 12 || opcode == 14 || opcode == 15);
-}
-
-static int get_arg_size(int type, int opcode)
-{
-    if (type == 0x01)
-        return 1;
-    if (type == 0x02) {
-        if (has_short_direct(opcode))
-            return IND_SIZE;
-        else
-            return DIR_SIZE;
-    }
-    if (type == 0x03)
-        return IND_SIZE;
-    return 0;
-}
-
-static void set_arg_type_and_value(fetch_ctx_t *ctx, int i, int type)
-{
-    int size = get_arg_size(type, ctx->opcode);
-    int value = read_bytes(ctx->vm, ctx->pc, size);
-
-    switch (type) {
-        case 0x01:
-            ctx->args->types[i] = T_REG;
-            break;
-        case 0x02:
-            ctx->args->types[i] = T_DIR;
-            break;
-        case 0x03:
-            ctx->args->types[i] = T_IND;
-            break;
-        default:
-            ctx->args->types[i] = 0;
-            ctx->args->values[i] = 0;
-            return;
-    }
-    ctx->args->values[i] = value;
-}
-
 fetch_ctx_t *init_fetch_ctx(vm_t *vm, process_t *proc,
     int opcode, instruction_args_t *args)
 {
@@ -121,20 +54,54 @@ static void process_argument(fetch_ctx_t *ctx, instruction_args_t *args,
     }
 }
 
+static int has_coding_byte(int opcode)
+{
+    return !(opcode == 1 || opcode == 9 || opcode == 12 || opcode == 15);
+}
+
+int get_dir_size(fetch_ctx_t *ctx)
+{
+    int dir_size = 0;
+
+    if (ctx->opcode == 1)
+        dir_size = DIR_SIZE;
+    else if (ctx->opcode == 9 || ctx->opcode == 12 || ctx->opcode == 15)
+        dir_size = IND_SIZE;
+    else
+        dir_size = DIR_SIZE;
+    return dir_size;
+}
+
+static void handle_no_coding_byte(fetch_ctx_t *ctx, instruction_args_t *args)
+{
+    int dir_size = get_dir_size(ctx);
+
+    args->types[0] = T_DIR;
+    args->values[0] = read_bytes(ctx->vm, ctx->pc, dir_size);
+    ctx->pc = (ctx->pc + dir_size) % MEM_SIZE;
+    args->size += dir_size;
+}
+
 instruction_args_t *fetch_args(vm_t *vm, process_t *proc, int opcode)
 {
-    unsigned char coding_byte = 0;
     fetch_ctx_t *ctx = NULL;
     instruction_args_t *args = malloc(sizeof(instruction_args_t));
+    unsigned char coding_byte = 0;
 
     if (!args)
         return NULL;
+    init_instruction_args(args);
     ctx = create_fetch_ctx(vm, proc, opcode, args);
     if (!ctx)
         return NULL;
-    coding_byte = vm->memory[ctx->pc];
-    init_instruction_args(args);
-    process_argument(ctx, args, coding_byte, opcode);
-    args->size += 1;
+    if (has_coding_byte(opcode)) {
+        coding_byte = vm->memory[ctx->pc];
+        ctx->pc = (ctx->pc + 1) % MEM_SIZE;
+        process_argument(ctx, args, coding_byte, opcode);
+        args->size += 1;
+    } else {
+        handle_no_coding_byte(ctx, args);
+    }
+    free(ctx);
     return args;
 }
