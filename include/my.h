@@ -82,5 +82,7 @@ void op_sub(vm_t *vm, process_t *proc, int opcode);
 void update_proce(process_t *proc, int reg_dest, int sum,
     instruction_args_t *args);
 void op_zjmp(vm_t *vm, process_t *proc, int opcode);
+int is_valid_reg_type_and_index(instruction_args_t *args);
+int get_real_value(vm_t *vm, process_t *proc, int value, int type);
 
 #endif /* MY_H */

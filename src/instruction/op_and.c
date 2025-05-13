@@ -25,7 +25,7 @@ int get_real_value(vm_t *vm, process_t *proc, int value, int type)
     return 0;
 }
 
-static int is_valid_reg_type_and_index(instruction_args_t *args)
+int is_valid_reg_type_and_index(instruction_args_t *args)
 {
     int reg = args->values[2];
 
