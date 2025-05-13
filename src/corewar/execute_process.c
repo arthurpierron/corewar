@@ -8,7 +8,7 @@
 #include "my.h"
 
 const instruction_t INSTRUCTIONS[] = {
-    {op_unimplemented}, {op_ld},
+    {op_live}, {op_ld},
     {op_unimplemented}, {op_unimplemented},
     {op_unimplemented}, {op_unimplemented},
     {op_unimplemented}, {op_unimplemented},
