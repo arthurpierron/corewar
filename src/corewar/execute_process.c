@@ -37,7 +37,7 @@ static void execute_instruction(vm_t *vm, process_t *proc,
     if (opcode < 1 || opcode > 16)
         return;
     table = get_instruction_table();
-    table[opcode - 1].handler(vm, proc);
+    table[opcode - 1].handler(vm, proc, opcode);
 }
 
 static void update_process_cycles(process_t *proc,
