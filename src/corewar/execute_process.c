@@ -10,7 +10,7 @@
 const instruction_t INSTRUCTIONS[] = {
     {op_live}, {op_ld},
     {op_st}, {op_add},
-    {op_sub}, {op_unimplemented},
+    {op_sub}, {op_and},
     {op_unimplemented}, {op_unimplemented},
     {op_zjmp}, {op_unimplemented},
     {op_unimplemented}, {op_unimplemented},
