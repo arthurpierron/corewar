@@ -8,7 +8,6 @@
 #include "my.h"
 #include "op.h"
 
-
 static int check_args(instruction_args_t *args)
 {
     if (!args)
