@@ -80,5 +80,6 @@ int my_putstr(char const *str);
 void op_sub(vm_t *vm, process_t *proc, int opcode);
 void update_proce(process_t *proc, int reg_dest, int sum,
     instruction_args_t *args);
+void op_zjmp(vm_t *vm, process_t *proc, int opcode);
 
 #endif /* MY_H */
