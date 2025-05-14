@@ -45,7 +45,7 @@ void op_st(vm_t *vm, process_t *proc, int opcode)
     if (check_error(args, proc))
         return;
     reg_from = args->values[0];
-    value = proc->registers[reg_from];
+    value = proc->registers[reg_from - 1];
     update_mem(vm, args, proc, value);
     proc->pc = wrap_address(proc->pc + args->size + 1);
     free(args);

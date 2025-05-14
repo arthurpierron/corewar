@@ -8,13 +8,10 @@
 #include "my.h"
 #include "op.h"
 
-#include "my.h"
-#include "op.h"
-
 static int get_value(process_t *proc, instruction_args_t *args, int index)
 {
     if (args->types[index] == T_REG)
-        return proc->registers[args->values[index]];
+        return proc->registers[args->values[index] - 1];
     return args->values[index];
 }
 

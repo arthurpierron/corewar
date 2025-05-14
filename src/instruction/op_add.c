@@ -21,7 +21,7 @@ static int check_arg(instruction_args_t *args)
 void update_proce(process_t *proc, int reg_dest, int sum,
     instruction_args_t *args)
 {
-    proc->registers[reg_dest] = sum;
+    proc->registers[reg_dest - 1] = sum;
     if (sum == 0)
         proc->carry = 1;
     else
@@ -46,7 +46,7 @@ void op_add(vm_t *vm, process_t *proc, int opcode)
     reg1 = args->values[0];
     reg2 = args->values[1];
     reg_dest = args->values[2];
-    sum = proc->registers[reg1] + proc->registers[reg2];
+    sum = proc->registers[reg1 -1] + proc->registers[reg2 - 1];
     update_proce(proc, reg_dest, sum, args);
     if (args)
         free(args);
