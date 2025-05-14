@@ -50,7 +50,6 @@ static void execute_and(vm_t *vm, process_t *proc, instruction_args_t *args)
         proc->carry = 1;
     else
         proc->carry = 0;
-    printf("and:%d\n", proc->carry);
 }
 
 void op_and(vm_t *vm, process_t *proc, int opcode)

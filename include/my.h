@@ -95,6 +95,8 @@ int get_value(process_t *proc, instruction_args_t *args, int index);
 void update_process_state(process_t *proc,
     instruction_args_t *args, int value);
 void op_lldi(vm_t *vm, process_t *proc, int opcode);
+process_t *create_process(int pc, int player_id);
+void op_fork(vm_t *vm, process_t *proc, int opcode);
 void op_sti(vm_t *vm, process_t *proc, int opcode);
 void op_aff(vm_t *vm, process_t *proc, int opcode);
 

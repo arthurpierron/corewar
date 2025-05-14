@@ -31,6 +31,7 @@ SRC = src/main.c 							\
 	  src/instruction/op_xor.c 				\
 	  src/instruction/op_lld.c				\
 	  src/instruction/op_lldi.c				\
+	  src/instruction/op_fork.c 			\
 	  src/instruction/op_sti.c				\
 	  src/instruction/op_aff.c				\
 
