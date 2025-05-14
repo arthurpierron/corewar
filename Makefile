@@ -32,6 +32,7 @@ SRC = src/main.c 							\
 	  src/instruction/op_lld.c				\
 	  src/instruction/op_lldi.c				\
 	  src/instruction/op_sti.c				\
+	  src/instruction/op_aff.c				\
 
 # ========================
 #        COLORS
