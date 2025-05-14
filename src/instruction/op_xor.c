@@ -21,7 +21,6 @@ static void execute_xor(vm_t *vm, process_t *proc, instruction_args_t *args)
         proc->carry = 1;
     else
         proc->carry = 0;
-    printf("xor:%d\n", proc->carry);
 }
 
 void op_xor(vm_t *vm, process_t *proc, int opcode)
