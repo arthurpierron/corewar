@@ -47,5 +47,6 @@ void op_sti(vm_t *vm, process_t *proc, int opcode)
     address = calculate_address(proc, offset1, offset2);
     write_to_memory(vm, address, value);
     proc->pc = wrap_address(proc->pc + args->size + 1);
-    free(args);
+    if (args)
+        free(args);
 }

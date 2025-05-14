@@ -17,4 +17,6 @@ void op_live(vm_t *vm, process_t *proc, int opcode)
     vm->live_calls++;
     vm->last_alive_player = proc->player_id;
     proc->pc = wrap_address(proc->pc + args->size + 1);
+    if (args)
+        free(args);
 }

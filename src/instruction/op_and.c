@@ -61,4 +61,6 @@ void op_and(vm_t *vm, process_t *proc, int opcode)
     if (is_valid_reg_type_and_index(args))
         execute_and(vm, proc, args);
     proc->pc = wrap_address(proc->pc + args->size + 1);
+    if (args)
+        free(args);
 }

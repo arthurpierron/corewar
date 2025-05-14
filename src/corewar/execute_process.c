@@ -18,17 +18,6 @@ const instruction_t INSTRUCTIONS[] = {
     {op_lfork}, {op_aff}
 };
 
-void op_unimplemented(vm_t *vm, process_t *proc,
-    int opcode)
-{
-    instruction_args_t *args = fetch_args(vm, proc, opcode);
-
-    (void)vm;
-    (void)proc;
-    (void)opcode;
-    proc->pc = wrap_address(proc->pc + args->size + 1);
-}
-
 static void execute_instruction(vm_t *vm, process_t *proc,
     int opcode)
 {

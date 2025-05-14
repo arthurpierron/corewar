@@ -30,6 +30,7 @@ void op_sub(vm_t *vm, process_t *proc, int opcode)
     if (check_arg(args)) {
         if (args)
             free(args);
+        proc->pc = wrap_address(proc->pc + 1);
         return;
     }
     reg1 = args->values[0] - 1;

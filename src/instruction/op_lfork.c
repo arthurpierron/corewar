@@ -36,6 +36,7 @@ void op_lfork(vm_t *vm, process_t *proc, int opcode)
     new_proc = init_lfork_process(vm, proc, args->values[0]);
     if (new_proc)
         vm->processes = new_proc;
+    proc->pc = wrap_address(proc->pc + 1 + args->size);
     if (args)
         free(args);
 }
