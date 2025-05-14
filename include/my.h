@@ -87,5 +87,9 @@ int is_valid_reg_type_and_index(instruction_args_t *args);
 int get_real_value(vm_t *vm, process_t *proc, int value, int type);
 void op_or(vm_t *vm, process_t *proc, int opcode);
 void op_xor(vm_t *vm, process_t *proc, int opcode);
+void op_lld(vm_t *vm, process_t *proc, int opcode);
+int check_args(instruction_args_t *args);
+void update_proc(process_t *proc, int value, int reg,
+    instruction_args_t *args);
 
 #endif /* MY_H */

@@ -8,7 +8,7 @@
 #include "my.h"
 #include "op.h"
 
-static int check_args(instruction_args_t *args)
+static int check_arg(instruction_args_t *args)
 {
     if (!args)
         return 1;
@@ -38,7 +38,7 @@ void op_add(vm_t *vm, process_t *proc, int opcode)
     int sum = 0;
 
     (void)vm;
-    if (check_args(args)) {
+    if (check_arg(args)) {
         if (args)
             free(args);
         return;
