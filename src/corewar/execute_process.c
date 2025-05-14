@@ -13,9 +13,9 @@ const instruction_t INSTRUCTIONS[] = {
     {op_sub}, {op_and},
     {op_or}, {op_xor},
     {op_zjmp}, {op_ldi},
-    {op_unimplemented}, {op_fork},
+    {op_sti}, {op_fork},
     {op_lld}, {op_lldi},
-    {op_unimplemented}, {op_unimplemented}
+    {op_unimplemented}, {op_aff}
 };
 
 void op_unimplemented(vm_t *vm, process_t *proc,
