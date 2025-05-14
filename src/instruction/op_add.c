@@ -46,7 +46,7 @@ void op_add(vm_t *vm, process_t *proc, int opcode)
     reg1 = args->values[0];
     reg2 = args->values[1];
     reg_dest = args->values[2];
-    sum = proc->registers[reg1 -1] + proc->registers[reg2 - 1];
+    sum = proc->registers[reg1 - 1] + proc->registers[reg2 - 1];
     update_proce(proc, reg_dest, sum, args);
     if (args)
         free(args);
