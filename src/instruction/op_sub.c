@@ -18,6 +18,10 @@ static int check_arg(instruction_args_t *args)
     return 0;
 }
 
+// name : op_sub
+// args : vm_t *vm, process_t *proc, int opcode
+// use : subtract the first two registers and
+//       store the result in the third register
 void op_sub(vm_t *vm, process_t *proc, int opcode)
 {
     instruction_args_t *args = fetch_args(vm, proc, opcode);

@@ -82,6 +82,9 @@ static void handle_no_coding_byte(fetch_ctx_t *ctx, instruction_args_t *args)
     args->size += dir_size;
 }
 
+// name : fetch_args
+// args : vm_t *vm, process_t *proc, int opcode
+// use : fetch the arguments of the current instruction
 instruction_args_t *fetch_args(vm_t *vm, process_t *proc, int opcode)
 {
     fetch_ctx_t *ctx = NULL;

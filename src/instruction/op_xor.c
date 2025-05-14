@@ -23,6 +23,9 @@ static void execute_xor(vm_t *vm, process_t *proc, instruction_args_t *args)
         proc->carry = 0;
 }
 
+// name : op_xor
+// args : vm_t *vm, process_t *proc, int opcode
+// use : perform a bitwise XOR operation on the first two arguments
 void op_xor(vm_t *vm, process_t *proc, int opcode)
 {
     instruction_args_t *args = fetch_args(vm, proc, opcode);

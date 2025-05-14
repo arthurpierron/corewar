@@ -51,6 +51,7 @@ int get_arg_size(int type, int opcode)
     return 0;
 }
 
+
 void set_arg_type_and_value(fetch_ctx_t *ctx, int i, int type)
 {
     int size = get_arg_size(type, ctx->opcode);

@@ -61,6 +61,9 @@ void print_instruction_name(unsigned char opcode)
     }
 }
 
+// name : execute_all_processes
+// args : vm_t *vm
+// use : execute all processes in the virtual machine
 void execute_all_processes(vm_t *vm)
 {
     process_t *proc = vm->processes;

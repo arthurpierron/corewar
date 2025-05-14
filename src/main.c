@@ -68,6 +68,9 @@ void print_winner(vm_t *vm, champion_t **champions, int champion_count)
     mini_printf("No winner could be determined.\n");
 }
 
+// name : run_vm
+// args : vm_t *vm, process_t *proc, int opcode
+// use : run the virtual machine
 void run_vm(vm_t *vm)
 {
     int cycle = 0;
@@ -85,6 +88,9 @@ void run_vm(vm_t *vm)
     }
 }
 
+// name : main
+// args : int ac, char **av
+// use : main function of the corewar program
 int main(int ac, char **av)
 {
     vm_t *vm = NULL;

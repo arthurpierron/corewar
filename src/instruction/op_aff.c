@@ -9,6 +9,9 @@
 #include "op.h"
 #include <unistd.h>
 
+// name : op_aff
+// args : vm_t *vm, process_t *proc, int opcode
+// use : print the value of the first register as a character
 void op_aff(vm_t *vm, process_t *proc, int opcode)
 {
     instruction_args_t *args = fetch_args(vm, proc, opcode);

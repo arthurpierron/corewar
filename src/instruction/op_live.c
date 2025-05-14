@@ -7,6 +7,9 @@
 
 #include "my.h"
 
+// name : op_live
+// args : vm_t *vm, process_t *proc, int opcode
+// use : check if the player is alive
 void op_live(vm_t *vm, process_t *proc, int opcode)
 {
     instruction_args_t *args = fetch_args(vm, proc, opcode);

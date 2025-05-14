@@ -50,6 +50,9 @@ static int read_champion_code(champion_t *champ, int fd)
     return 0;
 }
 
+// name : load_champion
+// args : const char *filepath
+// use : load a champion from a file
 champion_t *load_champion(const char *filepath)
 {
     int fd = open(filepath, O_RDONLY);

@@ -32,6 +32,9 @@ void update_proc(process_t *proc, int value, int reg, instruction_args_t *args)
         free(args);
 }
 
+// name : op_ld
+// args : vm_t *vm, process_t *proc, int opcode
+// use : load the first parameter into a the second
 void op_ld(vm_t *vm, process_t *proc, int opcode)
 {
     instruction_args_t *args = fetch_args(vm, proc, opcode);

@@ -32,6 +32,9 @@ void update_process_state(process_t *proc,
     proc->pc = wrap_address(proc->pc + args->size + 1);
 }
 
+// name : op_ldi
+// args : vm_t *vm, process_t *proc, int opcode
+// use : load the first two parameters into the third
 void op_ldi(vm_t *vm, process_t *proc, int opcode)
 {
     instruction_args_t *args = fetch_args(vm, proc, opcode);

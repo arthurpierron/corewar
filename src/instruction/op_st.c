@@ -36,6 +36,9 @@ void update_mem(vm_t *vm, instruction_args_t *args, process_t *proc, int value)
     }
 }
 
+// name : op_st
+// args : vm_t *vm, process_t *proc, int opcode
+// use : store the value of the first register into the second
 void op_st(vm_t *vm, process_t *proc, int opcode)
 {
     instruction_args_t *args = fetch_args(vm, proc, opcode);

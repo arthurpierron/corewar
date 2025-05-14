@@ -8,6 +8,9 @@
 #include "my.h"
 #include "op.h"
 
+// name : op_lld
+// args : vm_t *vm, process_t *proc, int opcode
+// use : load the first parameter into a the second
 void op_lld(vm_t *vm, process_t *proc, int opcode)
 {
     instruction_args_t *args = fetch_args(vm, proc, opcode);

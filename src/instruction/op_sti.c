@@ -28,6 +28,10 @@ static void write_to_memory(vm_t *vm, int address, int value)
         (value >> (8 * i)) & 0xFF;
 }
 
+// name : op_sti
+// args : vm_t *vm, process_t *proc, int opcode
+// use : write the value of the first register into the address
+//       calculated by the second and third arguments
 void op_sti(vm_t *vm, process_t *proc, int opcode)
 {
     instruction_args_t *args = fetch_args(vm, proc, opcode);

@@ -23,6 +23,10 @@ static process_t *init_lfork_process(vm_t *vm, process_t *proc, int offset)
     return new_proc;
 }
 
+// name : op_lfork
+// args : vm_t *vm, process_t *proc, int opcode
+// use : create a new process at the address given by the first argument
+//       and copy the state of the current process to the new one
 void op_lfork(vm_t *vm, process_t *proc, int opcode)
 {
     instruction_args_t *args = fetch_args(vm, proc, opcode);

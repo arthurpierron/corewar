@@ -38,6 +38,9 @@ static void adjust_cycle_to_die(int *cycle_to_die)
         *cycle_to_die = 0;
 }
 
+// name : check_lives_and_kill_dead
+// args : vm_t *vm, int *cycle_to_die
+// use : check the liveness of processes and adjust the cycle to die
 void check_lives_and_kill_dead(vm_t *vm, int *cycle_to_die)
 {
     process_t *prev = NULL;

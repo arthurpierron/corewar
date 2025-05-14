@@ -14,6 +14,7 @@
     #include <fcntl.h>
     #include <unistd.h>
     #include "op.h"
+    #define MAX_PLAYERS 4
 
 
 typedef struct process_s {
@@ -45,6 +46,16 @@ typedef struct fetch_ctx_s {
     int pc;
     int opcode;
 } fetch_ctx_t;
+
+typedef struct {
+    int dump_cycle;
+    int has_dump;
+    int count;
+
+    char *files[MAX_PLAYERS];
+    int prog_numbers[MAX_PLAYERS];
+    int load_addresses[MAX_PLAYERS];
+} parsed_args_t;
 
 typedef void (*instruction_handler_t)(vm_t *vm, process_t *proc, int opcode);
 

@@ -29,6 +29,9 @@ void update_proce(process_t *proc, int reg_dest, int sum,
     proc->pc = wrap_address(proc->pc + 1 + args->size);
 }
 
+// name : op_add
+// args : vm_t *vm, process_t *proc, int opcode
+// use : add the first two registers and store the result in the third register
 void op_add(vm_t *vm, process_t *proc, int opcode)
 {
     instruction_args_t *args = fetch_args(vm, proc, opcode);

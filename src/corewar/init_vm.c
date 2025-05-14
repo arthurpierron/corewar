@@ -7,6 +7,9 @@
 
 #include "my.h"
 
+// name : init_vm
+// args : void
+// use : initialize the virtual machine
 vm_t *init_vm(void)
 {
     vm_t *vm = malloc(sizeof(vm_t));

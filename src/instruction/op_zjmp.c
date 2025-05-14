@@ -8,6 +8,10 @@
 #include "my.h"
 #include "op.h"
 
+// name : op_zjmp
+// args : vm_t *vm, process_t *proc, int opcode
+// use : jump to the address given by the first argument
+//       if the carry is set to 1
 void op_zjmp(vm_t *vm, process_t *proc, int opcode)
 {
     instruction_args_t *args = fetch_args(vm, proc, opcode);
