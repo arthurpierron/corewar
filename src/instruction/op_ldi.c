@@ -8,23 +8,23 @@
 #include "my.h"
 #include "op.h"
 
-static int get_value(process_t *proc, instruction_args_t *args, int index)
+int get_value(process_t *proc, instruction_args_t *args, int index)
 {
     if (args->types[index] == T_REG)
         return proc->registers[args->values[index] - 1];
     return args->values[index];
 }
 
-static int calculate_intermediate_address(vm_t *vm, process_t *proc,
+int calculate_intermediate_address(vm_t *vm, process_t *proc,
     int val1, int val2)
 {
-    int address = wrap_address(proc->pc + (val1 % IDX_MOD));
+    int address = wrap_address(proc->pc + val1);
     int s = read_bytes(vm, address, IND_SIZE) + val2;
 
-    return wrap_address(proc->pc + (s % IDX_MOD));
+    return wrap_address(proc->pc + s);
 }
 
-static void update_process_state(process_t *proc,
+void update_process_state(process_t *proc,
     instruction_args_t *args, int value)
 {
     proc->registers[args->values[2] - 1] = value;
