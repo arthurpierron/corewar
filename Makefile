@@ -6,29 +6,30 @@
 ##
 
 SRC = src/main.c 							\
+	  src/op.c								\
+	  src/lib/my_strlen.c					\
+	  src/lib/mini_printf.c 				\
+	  src/lib/my_put_nbr.c 					\
+	  src/lib/my_putchar.c 					\
+	  src/lib/my_put_str.c 					\
 	  src/corewar/take_champ_code.c 		\
 	  src/corewar/init_vm.c 				\
 	  src/corewar/load_champ_in_memo.c 		\
 	  src/corewar/execute_process.c 		\
 	  src/corewar/live_and_dead.c 			\
 	  src/corewar/recup_args.c				\
-	  src/op.c								\
-	  src/instruction/op_ld.c				\
-	  src/lib/my_strlen.c					\
 	  src/corewar/get_args.c 				\
+	  src/instruction/op_ld.c				\
 	  src/instruction/op_st.c				\
 	  src/instruction/op_live.c 			\
 	  src/instruction/op_add.c				\
-	  src/lib/mini_printf.c 				\
-	  src/lib/my_put_nbr.c 					\
-	  src/lib/my_putchar.c 					\
-	  src/lib/my_put_str.c 					\
 	  src/instruction/op_and.c 				\
 	  src/instruction/op_sub.c				\
 	  src/instruction/op_zjmp.c				\
 	  src/instruction/op_ldi.c				\
 	  src/instruction/op_or.c 				\
 	  src/instruction/op_xor.c 				\
+	  src/instruction/op_lld.c				\
 
 # ========================
 #        COLORS
