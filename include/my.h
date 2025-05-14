@@ -95,5 +95,6 @@ int get_value(process_t *proc, instruction_args_t *args, int index);
 void update_process_state(process_t *proc,
     instruction_args_t *args, int value);
 void op_lldi(vm_t *vm, process_t *proc, int opcode);
+void op_sti(vm_t *vm, process_t *proc, int opcode);
 
 #endif /* MY_H */
