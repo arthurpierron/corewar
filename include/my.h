@@ -99,5 +99,7 @@ process_t *create_process(int pc, int player_id);
 void op_fork(vm_t *vm, process_t *proc, int opcode);
 void op_sti(vm_t *vm, process_t *proc, int opcode);
 void op_aff(vm_t *vm, process_t *proc, int opcode);
+void op_lfork(vm_t *vm, process_t *proc, int opcode);
+int check_arguments(instruction_args_t *args);
 
 #endif /* MY_H */

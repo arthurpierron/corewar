@@ -7,7 +7,7 @@
 
 #include "my.h"
 
-static int check_arguments(instruction_args_t *args)
+int check_arguments(instruction_args_t *args)
 {
     if (!args)
         return 1;

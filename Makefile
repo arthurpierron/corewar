@@ -34,6 +34,7 @@ SRC = src/main.c 							\
 	  src/instruction/op_fork.c 			\
 	  src/instruction/op_sti.c				\
 	  src/instruction/op_aff.c				\
+	  src/instruction/op_lfork.c 			\
 
 # ========================
 #        COLORS
