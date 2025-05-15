@@ -119,5 +119,6 @@ int get_dump_cycle(int ac, char **av);
 int my_getnbr(char const *str);
 int my_strcmp(char *s1, char *s2);
 void free_all(vm_t *vm, champion_t **champions, int count);
+int is_number(char const *arg);
 
 #endif /* MY_H */

@@ -68,7 +68,7 @@ static int count_champions(int ac, char **av)
     int i = 1;
 
     while (i < ac) {
-        if (av[i][0] == '-') {
+        if (av[i][0] == '-' && av[i + 1] && !is_number(av[i + 1])) {
             i += 2;
             continue;
         } else {
@@ -106,13 +106,14 @@ static int initialize_vm(vm_t **vm, int champ_count, char **av,
 {
     *vm = init_vm();
     if (!*vm)
-    return 84;
+        return 84;
     *champions = load_all_champions(av, champ_count, *vm);
     if (!*champions)
-    return 84;
+        return 84;
     (*vm)->champions = *champions;
     (*vm)->dump_cycle = get_dump_cycle(champ_count + 1, av);
     if ((*vm)->dump_cycle == -2) {
+        mini_printf("Missing an argument after -dump\n");
         free_all(*vm, *champions, champ_count);
         return 84;
     }
@@ -124,8 +125,10 @@ static int setup_and_validate(int ac, char **av, vm_t **vm,
 {
     int champ_count = count_champions(ac, av);
 
-    if (ac < 2 || champ_count < 2 || champ_count > MAX_PLAYERS)
+    if (ac < 2 || champ_count < 2 || champ_count > MAX_PLAYERS) {
+        mini_printf("Number of champions must be superior or equal at 2\n");
         return 84;
+    }
     if (initialize_vm(vm, champ_count, av, champions) == 84)
         return 84;
     load_champions_in_memory(*vm, *champions, champ_count);

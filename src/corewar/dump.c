@@ -7,7 +7,7 @@
 
 #include "my.h"
 
-static int is_number(char const *arg)
+int is_number(char const *arg)
 {
     int i = 0;
 
