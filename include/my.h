@@ -39,6 +39,7 @@ typedef struct vm_s {
     int live_calls;
     int last_alive_player;
     champion_t **champions;
+    int dump_cycle;
 } vm_t;
 
 
@@ -113,5 +114,10 @@ void op_sti(vm_t *vm, process_t *proc, int opcode);
 void op_aff(vm_t *vm, process_t *proc, int opcode);
 void op_lfork(vm_t *vm, process_t *proc, int opcode);
 int check_arguments(instruction_args_t *args);
+void dump_memory(vm_t *vm);
+int get_dump_cycle(int ac, char **av);
+int my_getnbr(char const *str);
+int my_strcmp(char *s1, char *s2);
+void free_all(vm_t *vm, champion_t **champions, int count);
 
 #endif /* MY_H */

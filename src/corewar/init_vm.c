@@ -21,6 +21,8 @@ vm_t *init_vm(void)
     vm->processes = NULL;
     vm->last_alive_player = 0;
     vm->live_calls = 0;
+    vm->champions = NULL;
+    vm->dump_cycle = -1;
     return vm;
 }
 
