@@ -27,18 +27,20 @@ typedef struct process_s {
     struct process_s *next;
 } process_t;
 
-typedef struct vm_s {
-    unsigned char memory[MEM_SIZE];
-    process_t *processes;
-    int live_calls;
-    int last_alive_player;
-} vm_t;
-
 typedef struct champion_s {
     header_t header;
     unsigned char *code;
     int player_id;
 } champion_t;
+
+typedef struct vm_s {
+    unsigned char memory[MEM_SIZE];
+    process_t *processes;
+    int live_calls;
+    int last_alive_player;
+    champion_t **champions;
+} vm_t;
+
 
 typedef struct fetch_ctx_s {
     vm_t *vm;
