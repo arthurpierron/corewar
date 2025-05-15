@@ -16,7 +16,7 @@ int check_arguments(instruction_args_t *args)
     return 0;
 }
 
-static process_t *init_fork_process(vm_t *vm, process_t *proc, int offset)
+static process_t *init_fork_process(process_t *proc, int offset)
 {
     int new_pc = wrap_address(proc->pc + (offset % IDX_MOD));
     process_t *new_proc = create_process(new_pc, proc->player_id);
@@ -27,7 +27,6 @@ static process_t *init_fork_process(vm_t *vm, process_t *proc, int offset)
         new_proc->registers[i] = proc->registers[i];
     new_proc->carry = proc->carry;
     new_proc->pc = new_pc;
-    new_proc->next = vm->processes;
     return new_proc;
 }
 
@@ -45,7 +44,7 @@ void op_fork(vm_t *vm, process_t *proc, int opcode)
             free(args);
         return;
     }
-    new_proc = init_fork_process(vm, proc, args->values[0]);
+    new_proc = init_fork_process(proc, args->values[0]);
     if (new_proc) {
         new_proc->cycles_left = 0;
         new_proc->has_lived = proc->has_lived;
