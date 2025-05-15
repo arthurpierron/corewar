@@ -7,11 +7,14 @@
 
 SRC = src/main.c 							\
 	  src/op.c								\
+	  src/free.c							\
 	  src/lib/my_strlen.c					\
 	  src/lib/mini_printf.c 				\
 	  src/lib/my_put_nbr.c 					\
 	  src/lib/my_putchar.c 					\
 	  src/lib/my_put_str.c 					\
+	  src/lib/my_strcmp.c 					\
+	  src/lib/my_getnbr.c 					\
 	  src/corewar/take_champ_code.c 		\
 	  src/corewar/init_vm.c 				\
 	  src/corewar/load_champ_in_memo.c 		\
@@ -19,6 +22,7 @@ SRC = src/main.c 							\
 	  src/corewar/live_and_dead.c 			\
 	  src/corewar/recup_args.c				\
 	  src/corewar/get_args.c 				\
+	  src/corewar/dump.c 		 			\
 	  src/instruction/op_ld.c				\
 	  src/instruction/op_st.c				\
 	  src/instruction/op_live.c 			\
