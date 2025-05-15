@@ -35,22 +35,6 @@ static void update_process_cycles(process_t *proc,
         proc->pc = (proc->pc + 1) % MEM_SIZE;
 }
 
-static void process_instruction(vm_t *vm, process_t *proc,
-    int opcode)
-{
-    proc->cycles_left--;
-    if (proc->cycles_left == 0 && opcode >= 1 && opcode <= 16)
-        execute_instruction(vm, proc, opcode);
-}
-
-int wrap_address(int addr)
-{
-    addr %= MEM_SIZE;
-    if (addr < 0)
-        addr += MEM_SIZE;
-    return addr;
-}
-
 void print_instruction_name(unsigned char opcode)
 {
     if (opcode >= 1 && opcode <= 16) {
@@ -59,6 +43,23 @@ void print_instruction_name(unsigned char opcode)
             my_strlen(op_tab[opcode - 1].mnemonique));
         write(1, "\n", 1);
     }
+}
+
+static void process_instruction(vm_t *vm, process_t *proc, int opcode)
+{
+    proc->cycles_left--;
+    if (proc->cycles_left == 0 && opcode >= 1 && opcode <= 16) {
+        print_instruction_name(opcode);
+        execute_instruction(vm, proc, opcode);
+    }
+}
+
+int wrap_address(int addr)
+{
+    addr %= MEM_SIZE;
+    if (addr < 0)
+        addr += MEM_SIZE;
+    return addr;
 }
 
 // name : execute_all_processes
@@ -72,7 +73,6 @@ void execute_all_processes(vm_t *vm)
     while (proc) {
         opcode = vm->memory[proc->pc];
         if (proc->cycles_left == 0) {
-            print_instruction_name(opcode);
             update_process_cycles(proc, opcode);
         } else
             process_instruction(vm, proc, opcode);

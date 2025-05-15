@@ -27,6 +27,8 @@ int read_bytes(vm_t *vm, int pos, int size)
         value <<= 8;
         value |= vm->memory[(pos + i) % MEM_SIZE];
     }
+    if (size == 2)
+        return (int16_t)value;
     return value;
 }
 
@@ -50,7 +52,6 @@ int get_arg_size(int type, int opcode)
         return IND_SIZE;
     return 0;
 }
-
 
 void set_arg_type_and_value(fetch_ctx_t *ctx, int i, int type)
 {

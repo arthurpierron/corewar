@@ -48,7 +48,8 @@ void check_lives_and_kill_dead(vm_t *vm, int *cycle_to_die)
 
     while (curr)
         handle_process_liveness(vm, &prev, &curr);
-    if (vm->live_calls >= NBR_LIVE)
+    if (vm->live_calls >= NBR_LIVE) {
         adjust_cycle_to_die(cycle_to_die);
-    vm->live_calls = 0;
+        vm->live_calls = 0;
+    }
 }

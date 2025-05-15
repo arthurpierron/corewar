@@ -46,8 +46,12 @@ void op_fork(vm_t *vm, process_t *proc, int opcode)
         return;
     }
     new_proc = init_fork_process(vm, proc, args->values[0]);
-    if (new_proc)
+    if (new_proc) {
+        new_proc->cycles_left = 0;
+        new_proc->has_lived = proc->has_lived;
+        new_proc->next = vm->processes;
         vm->processes = new_proc;
+    }
     proc->pc = wrap_address(proc->pc + 1 + args->size);
     if (args)
         free(args);
