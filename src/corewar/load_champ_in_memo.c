@@ -28,25 +28,42 @@ process_t *create_process(int pc, int player_id)
     return p;
 }
 
+void load_champion_code(vm_t *vm, champion_t *champion, int addr)
+{
+    int j = 0;
+
+    while (j < champion->header.prog_size) {
+        vm->memory[(addr + j) % MEM_SIZE] = champion->code[j];
+        j++;
+    }
+}
+
+int calculate_load_address(champion_t *champion, int count, int index)
+{
+    if (champion->load_address != -1)
+        return champion->load_address;
+    return (MEM_SIZE / count) * index;
+}
+
+void add_process_to_vm(vm_t *vm, process_t *new_process)
+{
+    new_process->next = vm->processes;
+    vm->processes = new_process;
+}
+
 void load_champions_in_memory(vm_t *vm, champion_t **champions, int count)
 {
     int i = 0;
-    int j = 0;
     int addr = 0;
     process_t *new_process = NULL;
 
     while (i < count) {
-        addr = (MEM_SIZE / count) * i;
-        j = 0;
-        while (j < champions[i]->header.prog_size) {
-            vm->memory[(addr + j) % MEM_SIZE] = champions[i]->code[j];
-            j++;
-        }
+        addr = calculate_load_address(champions[i], count, i);
+        load_champion_code(vm, champions[i], addr);
         new_process = create_process(addr, i + 1);
         if (!new_process)
             return;
-        new_process->next = vm->processes;
-        vm->processes = new_process;
+        add_process_to_vm(vm, new_process);
         i++;
     }
 }

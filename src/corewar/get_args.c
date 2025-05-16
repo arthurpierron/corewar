@@ -6,6 +6,7 @@
 */
 
 #include "my.h"
+#include <stdint.h>
 
 void init_instruction_args(instruction_args_t *args)
 {

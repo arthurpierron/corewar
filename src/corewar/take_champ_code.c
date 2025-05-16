@@ -31,6 +31,7 @@ static champion_t *create_champion(int fd)
         free(champ);
         return NULL;
     }
+    champ->load_address = -1;
     return champ;
 }
 

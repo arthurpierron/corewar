@@ -10,7 +10,7 @@
 // name : init_vm
 // args : void
 // use : initialize the virtual machine
-vm_t *init_vm(void)
+vm_t *init_vm(int champ_count)
 {
     vm_t *vm = malloc(sizeof(vm_t));
 
@@ -23,6 +23,12 @@ vm_t *init_vm(void)
     vm->live_calls = 0;
     vm->champions = NULL;
     vm->dump_cycle = -1;
+    vm->load_adresses = malloc(sizeof(int) * champ_count);
+    for (int i = 0; i < champ_count; i++)
+        vm->load_adresses[i] = -1;
+    vm->prog_numbers = malloc(sizeof(int) * champ_count);
+    for (int i = 0; i < champ_count; i++)
+        vm->prog_numbers[i] = 1;
     return vm;
 }
 

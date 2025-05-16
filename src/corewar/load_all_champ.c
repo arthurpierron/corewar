@@ -18,46 +18,23 @@ static champion_t **allocate_champions(int count)
     return champions;
 }
 
-static int process_champion(vm_t *vm, champion_t **champions,
-    char *arg, int player_id)
+static int process_champion(vm_t *vm, champion_t **champions, char *arg)
 {
     int index = 0;
+    int id = 0;
 
     while (champions[index])
         index++;
+    id = vm->prog_numbers[index];
+    if (id < 1 || is_id_used(champions, id))
+        id = get_first_free_id(champions);
     champions[index] = load_champion(arg);
     if (!champions[index]) {
         free_all(vm, champions, index);
         return -1;
     }
-    champions[index]->player_id = player_id;
-    return 0;
-}
-
-static int is_id_used(champion_t **champions, int count, int id)
-{
-    for (int i = 0; i < count; i++) {
-        if (champions[i] && champions[i]->player_id == id)
-            return 1;
-    }
-    return 0;
-}
-
-static int get_first_free_id(champion_t **champions, int count)
-{
-    for (int id = 1; id <= MAX_PLAYERS; id++) {
-        if (!is_id_used(champions, count, id))
-            return id;
-    }
-    return -1;
-}
-
-static int is_duplicate_id(champion_t **champs, int size, int id)
-{
-    for (int i = 0; i < size; i++) {
-        if (champs[i] && champs[i]->player_id == id)
-            return 1;
-    }
+    champions[index]->load_address = vm->load_adresses[index];
+    champions[index]->player_id = id;
     return 0;
 }
 
@@ -68,54 +45,95 @@ static int handle_n_option(vm_t *vm, champion_t **champs, char **av, int i)
 
     while (champs[index])
         index++;
-    if (id < 1 || is_duplicate_id(champs, index, id)) {
-        mini_printf("Invalid or duplicate player ID: %d\n", id);
-        free_all(vm, champs, index);
-        return -1;
-    }
-    if (process_champion(vm, champs, av[i + 2], id) == -1)
-        return -1;
-    return 3;
+    if (is_id_used(champs, id))
+        id = get_first_free_id(champs);
+    vm->prog_numbers[index] = id;
+    return 2;
+}
+
+static int handle_a_option(vm_t *vm, champion_t **champs, char **av, int i)
+{
+    int index = 0;
+    int addr = 0;
+
+    addr = my_getnbr(av[i + 1]) % MEM_SIZE;
+    while (champs[index])
+        index++;
+    vm->load_adresses[index] = addr;
+    return 2;
 }
 
 static int handle_auto_option(vm_t *vm, champion_t **champs, char **av, int i)
 {
     int index = 0;
-    int id = 0;
 
     while (champs[index])
         index++;
-    id = get_first_free_id(champs, index);
-    if (id == -1) {
-        mini_printf("No available player ID\n");
-        free_all(vm, champs, index);
-        return -1;
-    }
-    if (process_champion(vm, champs, av[i], id) == -1)
+    if (process_champion(vm, champs, av[i]) == -1)
         return -1;
     return 1;
+}
+
+static int process_dump_option(char **av, int *i)
+{
+    if (my_strcmp(av[*i], "-dump") == 0 && av[*i + 1]) {
+        *i += 2;
+        return 1;
+    }
+    return 0;
+}
+
+static int process_n_option(vm_t *vm, champion_t **champs, char **av, int *i)
+{
+    int offset = 0;
+
+    if (my_strcmp(av[*i], "-n") == 0 && av[*i + 1]
+    && av[*i + 2] && !is_number(av[*i + 1])) {
+        offset = handle_n_option(vm, champs, av, *i);
+        *i += offset;
+        return offset;
+    }
+    return 0;
+}
+
+static int process_a_option(vm_t *vm, champion_t **champs, char **av, int *i)
+{
+    int offset = 0;
+
+    if (my_strcmp(av[*i], "-a") == 0 && av[*i + 1]
+    && av[*i + 2] && !is_number(av[*i + 1])) {
+        offset = handle_a_option(vm, champs, av, *i);
+        *i += offset;
+        return offset;
+    }
+    return 0;
+}
+
+static int process_auto_option(vm_t *vm, champion_t **champ, char **av, int *i)
+{
+    int offset = handle_auto_option(vm, champ, av, *i);
+
+    if (offset != -1)
+        *i += offset;
+    return offset;
 }
 
 champion_t **load_all_champions(char **av, int count, vm_t *vm)
 {
     champion_t **champs = allocate_champions(count);
     int i = 1;
-    int offset = 0;
 
     if (!champs)
         return NULL;
     while (av[i]) {
-        if (my_strcmp(av[i], "-dump") == 0 && av[i + 1]) {
-            i += 2;
+        if (process_dump_option(av, &i))
             continue;
-        }
-        if (my_strcmp(av[i], "-n") == 0 && av[i + 1] && av[i + 2])
-            offset = handle_n_option(vm, champs, av, i);
-        else
-            offset = handle_auto_option(vm, champs, av, i);
-        if (offset == -1)
+        if (process_n_option(vm, champs, av, &i) == -1)
             return NULL;
-        i += offset;
+        if (process_a_option(vm, champs, av, &i) == -1)
+            return NULL;
+        if (process_auto_option(vm, champs, av, &i) == -1)
+            return NULL;
     }
     return champs;
 }

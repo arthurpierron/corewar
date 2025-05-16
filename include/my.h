@@ -31,6 +31,7 @@ typedef struct champion_s {
     header_t header;
     unsigned char *code;
     int player_id;
+    int load_address;
 } champion_t;
 
 typedef struct vm_s {
@@ -40,6 +41,8 @@ typedef struct vm_s {
     int last_alive_player;
     champion_t **champions;
     int dump_cycle;
+    int *load_adresses;
+    int *prog_numbers;
 } vm_t;
 
 
@@ -70,7 +73,7 @@ const instruction_t *get_instruction_table(void);
 
 champion_t *load_champion(const char *filepath);
 void free_champion(champion_t *champ);
-vm_t *init_vm(void);
+vm_t *init_vm(int champ_count);
 void free_vm(vm_t *vm);
 void load_champions_in_memory(vm_t *vm, champion_t **champions, int count);
 void init_instruction_args(instruction_args_t *args);
@@ -121,5 +124,9 @@ int my_strcmp(char *s1, char *s2);
 void free_all(vm_t *vm, champion_t **champions, int count);
 int is_number(char const *arg);
 champion_t **load_all_champions(char **av, int count, vm_t *vm);
+int is_duplicate_id(vm_t *vm);
+int check_duplicate_id(vm_t *vm, int i);
+int get_first_free_id(champion_t **champions);
+int is_id_used(champion_t **champions, int id);
 
 #endif /* MY_H */
