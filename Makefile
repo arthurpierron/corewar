@@ -23,6 +23,7 @@ SRC = src/main.c 							\
 	  src/corewar/recup_args.c				\
 	  src/corewar/get_args.c 				\
 	  src/corewar/dump.c 		 			\
+	  src/corewar/load_all_champ.c 			\
 	  src/instruction/op_ld.c				\
 	  src/instruction/op_st.c				\
 	  src/instruction/op_live.c 			\
