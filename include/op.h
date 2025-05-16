@@ -59,7 +59,7 @@ typedef struct instruction_args_s {
     int size;
 } instruction_args_t;
 
-    #define CYCLE_TO_DIE 1536 /* number of cycle before beig declared dead */
+    #define CYCLE_TO_DIE 1536
     #define CYCLE_DELTA 5
     #define NBR_LIVE 40
 

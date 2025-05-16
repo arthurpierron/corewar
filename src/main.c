@@ -7,50 +7,6 @@
 
 #include "my.h"
 
-static champion_t **allocate_champions(int count)
-{
-    champion_t **champions = malloc(sizeof(champion_t *) * count);
-
-    if (!champions)
-        return NULL;
-    for (int i = 0; i < count; i++)
-        champions[i] = NULL;
-    return champions;
-}
-
-static int process_champion(vm_t *vm, champion_t **champions,
-    char *arg, int index)
-{
-    champions[index] = load_champion(arg);
-    if (!champions[index]) {
-        free_all(vm, champions, index);
-        return -1;
-    }
-    champions[index]->player_id = index + 1;
-    return 0;
-}
-
-static champion_t **load_all_champions(char **av, int count, vm_t *vm)
-{
-    champion_t **champions = allocate_champions(count);
-    int i = 1;
-    int index = 0;
-
-    if (!champions)
-        return NULL;
-    while (av[i]) {
-        if (my_strcmp(av[i], "-dump") == 0) {
-            i += 2;
-            continue;
-        }
-        if (process_champion(vm, champions, av[i], index) == -1)
-            return NULL;
-        index++;
-        i++;
-    }
-    return champions;
-}
-
 static void print_winner(vm_t *vm, champion_t **champions, int champion_count)
 {
     for (int i = 0; i < champion_count; i++) {
@@ -79,6 +35,17 @@ static int count_champions(int ac, char **av)
         i++;
     }
     return count;
+}
+
+int array_size(char **array)
+{
+    int size = 0;
+
+    if (!array)
+        return 0;
+    while (array[size] != NULL)
+        size++;
+    return size;
 }
 
 // name : run_vm
@@ -113,7 +80,12 @@ static int initialize_vm(vm_t **vm, int champ_count, char **av,
     if (!*champions)
         return 84;
     (*vm)->champions = *champions;
-    (*vm)->dump_cycle = get_dump_cycle(champ_count + 1, av);
+    for (int i = 0; i < champ_count; i++) {
+        printf("champion %d: %s\n",
+            (*champions)[i]->player_id,
+            (*champions)[i]->header.prog_name);
+        }
+    (*vm)->dump_cycle = get_dump_cycle(array_size(av), av);
     if ((*vm)->dump_cycle == -2) {
         mini_printf("Missing an argument after -dump\n");
         free_all(*vm, *champions, champ_count);
