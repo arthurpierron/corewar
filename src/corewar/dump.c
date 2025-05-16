@@ -12,6 +12,8 @@ int is_number(char const *arg)
     int i = 0;
 
     while (arg[i] != '\0') {
+        if (arg[i] == '-' && i == 0)
+            i++;
         if (arg[i] >= '0' && arg[i] <= '9')
             i++;
         else

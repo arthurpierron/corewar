@@ -97,6 +97,8 @@ static int process_a_option(vm_t *vm, champion_t **champs, char **av, int *i)
         *i += offset;
         return offset;
     }
+    if (is_number(av[*i + 1]))
+        return -1;
     return 0;
 }
 
@@ -120,12 +122,15 @@ static int process_options_and_champion(vm_t *vm, champion_t **champs,
             return -1;
         if (process_n_option(vm, champs, av, i) == -1)
             return -1;
+        if (!is_number(av[*i]) && my_getnbr(av[*i]) < 1)
+            return -1;
         if (!is_number(av[*i]))
             (*i)++;
         return 1;
     } else {
         return process_auto_option(vm, champs, av, i);
     }
+    return 0;
 }
 
 champion_t **load_all_champions(char **av, int count, vm_t *vm)
