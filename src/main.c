@@ -82,11 +82,6 @@ static int initialize_vm(vm_t **vm, int champ_count, char **av,
     if (!*champions)
         return 84;
     (*vm)->champions = *champions;
-    for (int i = 0; i < champ_count; i++) {
-        mini_printf("champion %d: %s\n",
-            (*champions)[i]->player_id,
-            (*champions)[i]->header.prog_name);
-        }
     (*vm)->dump_cycle = get_dump_cycle(array_size(av), av);
     if ((*vm)->dump_cycle == -2) {
         mini_printf("Missing an argument after -dump\n");

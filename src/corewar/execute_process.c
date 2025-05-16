@@ -35,21 +35,10 @@ static void update_process_cycles(process_t *proc,
         proc->pc = (proc->pc + 1) % MEM_SIZE;
 }
 
-void print_instruction_name(unsigned char opcode)
-{
-    if (opcode >= 1 && opcode <= 16) {
-        write(1, "Instruction : ", 14);
-        write(1, op_tab[opcode - 1].mnemonique,
-            my_strlen(op_tab[opcode - 1].mnemonique));
-        write(1, "\n", 1);
-    }
-}
-
 static void process_instruction(vm_t *vm, process_t *proc, int opcode)
 {
     proc->cycles_left--;
     if (proc->cycles_left == 0 && opcode >= 1 && opcode <= 16) {
-        print_instruction_name(opcode);
         execute_instruction(vm, proc, opcode);
     }
 }
