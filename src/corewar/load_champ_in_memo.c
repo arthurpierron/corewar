@@ -36,7 +36,12 @@ void load_champions_in_memory(vm_t *vm, champion_t **champions, int count)
     process_t *new_process = NULL;
 
     while (i < count) {
-        addr = (MEM_SIZE / count) * i;
+        if (champions[i]->load_address != -1)
+            addr = champions[i]->load_address;
+        else
+            addr = (MEM_SIZE / count) * i;
+        printf("Loading champion %d at address %d\n",
+            champions[i]->player_id, addr);
         j = 0;
         while (j < champions[i]->header.prog_size) {
             vm->memory[(addr + j) % MEM_SIZE] = champions[i]->code[j];

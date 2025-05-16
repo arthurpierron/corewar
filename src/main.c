@@ -58,8 +58,10 @@ static void run_vm(vm_t *vm)
     int cycle_since_check = 0;
 
     while (vm->processes) {
-        if (vm->dump_cycle != -1 && cycle == vm->dump_cycle)
+        if (vm->dump_cycle != -1 && cycle == vm->dump_cycle) {
             dump_memory(vm);
+            break;
+        }
         execute_all_processes(vm);
         cycle++;
         cycle_since_check++;
@@ -73,7 +75,7 @@ static void run_vm(vm_t *vm)
 static int initialize_vm(vm_t **vm, int champ_count, char **av,
     champion_t ***champions)
 {
-    *vm = init_vm();
+    *vm = init_vm(champ_count);
     if (!*vm)
         return 84;
     *champions = load_all_champions(av, champ_count, *vm);
@@ -81,7 +83,7 @@ static int initialize_vm(vm_t **vm, int champ_count, char **av,
         return 84;
     (*vm)->champions = *champions;
     for (int i = 0; i < champ_count; i++) {
-        printf("champion %d: %s\n",
+        mini_printf("champion %d: %s\n",
             (*champions)[i]->player_id,
             (*champions)[i]->header.prog_name);
         }
