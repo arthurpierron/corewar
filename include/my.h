@@ -124,5 +124,9 @@ int my_strcmp(char *s1, char *s2);
 void free_all(vm_t *vm, champion_t **champions, int count);
 int is_number(char const *arg);
 champion_t **load_all_champions(char **av, int count, vm_t *vm);
+int is_duplicate_id(vm_t *vm);
+int check_duplicate_id(vm_t *vm, int i);
+int get_first_free_id(champion_t **champions);
+int is_id_used(champion_t **champions, int id);
 
 #endif /* MY_H */
