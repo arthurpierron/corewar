@@ -18,18 +18,14 @@ Le projet consiste à coder cette machine virtuelle capable de faire tourner les
 ## ⚙️ Compilation
 make
 
-
-## 🛠️ Compilation
-make
-
 ## Lancement de la vm
 ./corewar [-dump nbr_cycle] [[-n prog_number] [-a load_address] prog_name] ...
 
 - prog_name est un fichier .cor
 - Jusqu'à 4 champions maximum
-Exemples : 
-  ./corewar -dump 1000 champ1.cor champ2.cor
-  ./corewar -n 2 -a 500 champ1.cor champ2.cor
+- Exemples : 
+  - ./corewar -dump 1000 champ1.cor champ2.cor
+  - ./corewar -n 2 -a 500 champ1.cor champ2.cor
 
 ## Options disponibles
 Flag	Description
