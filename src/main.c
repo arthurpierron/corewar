@@ -13,6 +13,8 @@ static champion_t **allocate_champions(int count)
 
     if (!champions)
         return NULL;
+    for (int i = 0; i < count; i++)
+        champions[i] = NULL;
     return champions;
 }
 
