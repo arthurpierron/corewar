@@ -31,6 +31,10 @@ void free_all(vm_t *vm, champion_t **champions, int count)
     }
     free(champions);
     if (vm) {
+        if (vm->load_adresses)
+            free(vm->load_adresses);
+        if (vm->prog_numbers)
+            free(vm->prog_numbers);
         free_processes(vm->processes);
         free(vm);
     }
