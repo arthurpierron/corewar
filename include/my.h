@@ -128,5 +128,6 @@ int is_duplicate_id(vm_t *vm);
 int check_duplicate_id(vm_t *vm, int i);
 int get_first_free_id(champion_t **champions);
 int is_id_used(champion_t **champions, int id);
+champion_t **allocate_champions(int count);
 
 #endif /* MY_H */

@@ -76,8 +76,10 @@ static int initialize_vm(vm_t **vm, int champ_count, char **av,
     champion_t ***champions)
 {
     *vm = init_vm(champ_count);
-    if (!*vm)
+    if (!*vm) {
+        printf("ici\n");
         return 84;
+    }
     *champions = load_all_champions(av, champ_count, *vm);
     if (!*champions)
         return 84;

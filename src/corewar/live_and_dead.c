@@ -7,6 +7,17 @@
 
 #include "my.h"
 
+champion_t **allocate_champions(int count)
+{
+    champion_t **champions = malloc(sizeof(champion_t *) * count);
+
+    if (!champions)
+        return NULL;
+    for (int i = 0; i < count; i++)
+        champions[i] = NULL;
+    return champions;
+}
+
 static void remove_dead_process(vm_t *vm, process_t **prev, process_t **curr)
 {
     process_t *next = (*curr)->next;
