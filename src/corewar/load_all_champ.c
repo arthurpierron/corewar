@@ -20,7 +20,7 @@ static int process_champion(vm_t *vm, champion_t **champions, char *arg)
         id = get_first_free_id(champions);
     champions[index] = load_champion(arg);
     if (!champions[index]) {
-        printf("Failed to load champion %s\n", arg);
+        mini_printf("Failed to load champion %s\n", arg);
         free_all(vm, champions, index);
         return -1;
     }
